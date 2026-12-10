@@ -50,5 +50,8 @@ export const getErrorMessage = (err, fallback = 'Something went wrong') => {
     const first = Object.values(err.response.data.fieldErrors)[0];
     if (first) return first;
   }
+  if (err?.response?.status === 404 && !err?.response?.data?.message) {
+    return 'API endpoint not found (404). Ensure the Spring Boot backend is running and VITE_API_BASE_URL is configured.';
+  }
   return err?.response?.data?.message || err?.message || fallback;
 };
