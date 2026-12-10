@@ -1,0 +1,147 @@
+{
+  "info": {
+    "name": "AquaShare - Smart Water Resource Management API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Complete REST API collection covering Auth, Apartments, Tanks, Predictions, Bookings, Shared Orders, Driver OTP Verification, Expenses, Analytics, and Admin."
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080/api" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Login (Manager Jubilee Hills)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/login",
+            "body": { "mode": "raw", "raw": "{\"email\":\"manager.jubilee@aquashare.in\",\"password\":\"AquaShare@123\"}" }
+          }
+        },
+        {
+          "name": "Register Resident via Invitation Code",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/register",
+            "body": { "mode": "raw", "raw": "{\"fullName\":\"Kiran Rao\",\"email\":\"kiran.res@aquashare.in\",\"mobileNumber\":\"9876501234\",\"password\":\"AquaShare@123\",\"role\":\"RESIDENT\",\"invitationCode\":\"JUBILEE-2026\",\"blockName\":\"Block A\",\"flatNumber\":\"A-402\",\"familyMembers\":3}" }
+          }
+        },
+        {
+          "name": "Current User Profile",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/auth/me"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Apartments & Water",
+      "item": [
+        {
+          "name": "Get Manager Dashboard",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/apartments/1/dashboard"
+          }
+        },
+        {
+          "name": "Record Water Tank Reading",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/tanks/1/readings",
+            "body": { "mode": "raw", "raw": "{\"levelLitres\":2000,\"consumptionLitres\":500,\"notes\":\"Evening reading\"}" }
+          }
+        },
+        {
+          "name": "Get Shortage Prediction",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/apartments/1/prediction"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tanker Bookings & Shared Orders",
+      "item": [
+        {
+          "name": "Smart Tanker Recommendations",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/tankers/recommendations?apartmentId=1&requiredLitres=5000&emergency=true"
+          }
+        },
+        {
+          "name": "Create Emergency Booking",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/bookings/emergency",
+            "body": { "mode": "raw", "raw": "{\"apartmentId\":1,\"supplierId\":1,\"tankerId\":1,\"requestedQuantityLitres\":5000,\"scheduledDeliveryTime\":\"2026-12-10T20:00:00Z\",\"notes\":\"Critical level\"}" }
+          }
+        },
+        {
+          "name": "Get Nearby Shared Orders",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/shared-orders/nearby?apartmentId=1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Driver & OTP Verification",
+      "item": [
+        {
+          "name": "Generate Delivery OTP",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/deliveries/1/generate-otp"
+          }
+        },
+        {
+          "name": "Verify Delivery OTP",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }, { "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/deliveries/1/verify-otp",
+            "body": { "mode": "raw", "raw": "{\"otp\":\"123456\",\"actualDeliveredLitres\":5000}" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Analytics & Admin",
+      "item": [
+        {
+          "name": "Consumption Analytics",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/analytics/consumption?apartmentId=1"
+          }
+        },
+        {
+          "name": "Admin Dashboard",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/admin/dashboard"
+          }
+        }
+      ]
+    }
+  ]
+}
