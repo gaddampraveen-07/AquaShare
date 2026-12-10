@@ -153,6 +153,12 @@ export default function AppRouter() {
           </Route>
         </Route>
 
+        <Route path="/manager" element={<Navigate to="/manager/dashboard" replace />} />
+        <Route path="/resident" element={<Navigate to="/resident/dashboard" replace />} />
+        <Route path="/supplier" element={<Navigate to="/supplier/dashboard" replace />} />
+        <Route path="/driver" element={<Navigate to="/driver/dashboard" replace />} />
+        <Route path="/admin" element={<Navigate to="/admin/dashboard" replace />} />
+
         <Route path="/404" element={<NotFoundPage />} />
         <Route path="*" element={<Navigate to="/404" replace />} />
       </Routes>
